@@ -1153,10 +1153,14 @@ a.sts-slider-dots__dot.is-active {
 
 .sts-testimonial__quote {
   font-family: var(--sts-font-display);
-  font-size: 2.2rem;
+  font-size: 1.9rem;
   line-height: 1.55;
   margin: 0 0 1.4rem;
   font-weight: 400;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  overflow: hidden;
 }
 
 .sts-testimonial__author {

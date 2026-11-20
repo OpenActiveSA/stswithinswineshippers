@@ -44,43 +44,67 @@
         "quote_1": {
           "type": "quote",
           "settings": {
-            "quote": "Our host Fred was superb. He knows his wines and provided a 5 star service throughout our stay. Would highly recommend for an enjoyable experience.",
-            "author": "Gary Grant"
+            "quote": "Fantastic little find, boutique atmosphere combined with old world charm. Fred had a fantastic knowledge of the extensive range of wines, prices to suit all pockets. Put this place on your bucket list — I will definitely revisit.",
+            "author": "M N",
+            "rating": 5
           }
         },
         "quote_2": {
           "type": "quote",
           "settings": {
-            "quote": "Ludo, Alpesh and Fred were fantastic — quick, professional service. They know their wines inside out and the atmosphere is superb.",
-            "author": "Jon Doe"
+            "quote": "Alpesh was the best server I have ever had. Brought the best wines based off our wants, played a bit of a guessing game, and truly made our experience. He even chased us down the road to get us a table. Best customer service in London.",
+            "author": "Christine",
+            "rating": 5
           }
         },
         "quote_3": {
           "type": "quote",
           "settings": {
-            "quote": "Best wines based on our taste — no guessing. Booking my future visits already. Thank you!",
-            "author": "Christine"
+            "quote": "Our host Fred was superb. He knows his wines and provided a 5 star service throughout our stay. Would highly recommend for an enjoyable experience.",
+            "author": "Gary Grant",
+            "rating": 5
           }
         },
         "quote_4": {
           "type": "quote",
           "settings": {
-            "quote": "A beautiful cellar experience with thoughtful recommendations. Every bottle we took home was outstanding.",
-            "author": "Sarah Mitchell"
+            "quote": "Ludo, Alpesh and Fred work very hard and quickly and provide an exceptional service. They are a joy to talk with, and know their wines inside out. In the city, this place is the best.",
+            "author": "Jon Doneley",
+            "rating": 5
           }
         },
         "quote_5": {
           "type": "quote",
           "settings": {
-            "quote": "From tasting to shipping, everything felt personal and carefully handled. We'll be back for the next vintage.",
-            "author": "David & Emma"
+            "quote": "Excellent wine bar hidden down a lane in the middle of the city. The staff is very knowledgeable and friendly. The wine list is well curated and they have great light dishes to complement. Perfect for after work drinks — just make sure to reserve a table.",
+            "author": "Lindsay Ahrens",
+            "rating": 5
+          }
+        },
+        "quote_6": {
+          "type": "quote",
+          "settings": {
+            "quote": "Wonderful wine bar hidden from the main streets. Very quiet and cozy atmosphere, pleasant service and a very nice wine selection. I even ended up purchasing the whole bottle to take home with me.",
+            "author": "Marina Peremojnaia",
+            "rating": 5
+          }
+        },
+        "quote_7": {
+          "type": "quote",
+          "settings": {
+            "quote": "A niche, cute little spot for wine enthusiasts in London. Expect a wide range and variety of wines to choose and taste from. Probably best for pre dinner or post dinner drinks.",
+            "author": "June Okochi",
+            "rating": 5
           }
         }
       },
-      "block_order": ["quote_1", "quote_2", "quote_3", "quote_4", "quote_5"],
+      "block_order": ["quote_1", "quote_2", "quote_3", "quote_4", "quote_5", "quote_6", "quote_7"],
       "settings": {
-        "google_label": "Add Google review",
-        "google_link": ""
+        "google_label": "Read Google reviews",
+        "google_link": "https://www.google.com/search?q=St+Swithins+Wine+Shippers#lrd=0x4876035466962dd7:0x28a00a64fd725cbd,1",
+        "google_api_key": "",
+        "google_place_id": "",
+        "google_query": "St Swithins Wine Shippers, 11-12 St Swithin's Lane, London EC4N 8AL"
       }
     }
   },

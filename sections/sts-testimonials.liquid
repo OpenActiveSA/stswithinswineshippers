@@ -1,14 +1,27 @@
-<section class="sts-testimonials" data-sts-testimonials {{ section.shopify_attributes }}>
+<section
+  class="sts-testimonials"
+  data-sts-testimonials
+  data-google-api-key="{{ section.settings.google_api_key | escape }}"
+  data-google-place-id="{{ section.settings.google_place_id | escape }}"
+  data-google-query="{{ section.settings.google_query | escape }}"
+  {{ section.shopify_attributes }}
+>
   <div class="sts-testimonials__viewport">
     <div class="sts-testimonials__track" data-sts-review-track>
       {%- for block in section.blocks -%}
         <article class="sts-testimonial" data-sts-review {{ block.shopify_attributes }}>
-          <div class="sts-testimonial__stars" aria-hidden="true">★★★★★</div>
+          <div class="sts-testimonial__stars" aria-hidden="true">
+            {%- assign rating = block.settings.rating | default: 5 | plus: 0 -%}
+            {%- if rating < 1 -%}{%- assign rating = 5 -%}{%- endif -%}
+            {%- for i in (1..5) -%}
+              {%- if i <= rating -%}★{%- endif -%}
+            {%- endfor -%}
+          </div>
           {%- if block.settings.quote != blank -%}
-            <p class="sts-testimonial__quote">{{ block.settings.quote }}</p>
+            <p class="sts-testimonial__quote">{{ block.settings.quote | escape }}</p>
           {%- endif -%}
           {%- if block.settings.author != blank -%}
-            <p class="sts-testimonial__author">{{ block.settings.author }}</p>
+            <p class="sts-testimonial__author">{{ block.settings.author | escape }}</p>
           {%- endif -%}
         </article>
       {%- endfor -%}
@@ -19,13 +32,15 @@
 
   <div class="sts-testimonials__google">
     <a
-      href="{{ section.settings.google_link | default: '#' }}"
-      aria-label="{{ section.settings.google_label | default: 'Add Google review' | escape }}"
+      href="{{ section.settings.google_link | default: 'https://www.google.com/search?q=St+Swithins+Wine+Shippers#lrd=0x4876035466962dd7:0x28a00a64fd725cbd,1' }}"
+      target="_blank"
+      rel="noopener"
+      aria-label="{{ section.settings.google_label | default: 'Read Google reviews' | escape }}"
     >
       <img
         class="sts-testimonials__google-img"
         src="{{ 'Google-Review.svg' | asset_url }}"
-        alt="{{ section.settings.google_label | default: 'Add Google review' | escape }}"
+        alt="{{ section.settings.google_label | default: 'Read Google reviews' | escape }}"
         width="263"
         height="40"
         loading="lazy"
@@ -34,86 +49,14 @@
   </div>
 </section>
 
-<script>
-  (function () {
-    const root = document.currentScript.previousElementSibling;
-    if (!root || !root.hasAttribute('data-sts-testimonials')) return;
-
-    const track = root.querySelector('[data-sts-review-track]');
-    const items = Array.from(root.querySelectorAll('[data-sts-review]'));
-    const dotsWrap = root.querySelector('[data-sts-review-dots]');
-    if (!track || !dotsWrap || items.length === 0) return;
-
-    let index = 0;
-    let perView = 1;
-    let pageCount = 1;
-    let dots = [];
-
-    function measure() {
-      perView = window.matchMedia('(min-width: 750px)').matches ? 3 : 1;
-      pageCount = Math.max(1, items.length - perView + 1);
-      if (index > pageCount - 1) index = pageCount - 1;
-      buildDots();
-      goTo(index, false);
-    }
-
-    function buildDots() {
-      dotsWrap.innerHTML = '';
-      if (pageCount < 2) {
-        dotsWrap.style.display = 'none';
-        dots = [];
-        return;
-      }
-      dotsWrap.style.display = '';
-      for (let i = 0; i < pageCount; i++) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'sts-testimonials__dot' + (i === index ? ' is-active' : '');
-        btn.setAttribute('aria-label', 'Go to reviews ' + (i + 1));
-        btn.addEventListener('click', () => goTo(i, true));
-        dotsWrap.appendChild(btn);
-      }
-      dots = Array.from(dotsWrap.querySelectorAll('.sts-testimonials__dot'));
-    }
-
-    function goTo(next) {
-      index = ((next % pageCount) + pageCount) % pageCount;
-      const offset = (100 / perView) * index;
-      track.style.transform = 'translateX(-' + offset + '%)';
-
-      items.forEach((item, i) => {
-        item.classList.remove('is-center', 'is-side', 'is-hidden');
-        if (i < index || i >= index + perView) {
-          item.classList.add('is-hidden');
-          return;
-        }
-        if (perView === 1) {
-          item.classList.add('is-center');
-          return;
-        }
-        if (i === index || i === index + perView - 1) {
-          item.classList.add('is-side');
-        } else {
-          item.classList.add('is-center');
-        }
-      });
-
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('is-active', i === index);
-      });
-    }
-
-    measure();
-    window.addEventListener('resize', measure);
-  })();
-</script>
+<script src="{{ 'sts-google-reviews.js' | asset_url }}" defer></script>
 
 {% schema %}
 {
   "name": "STS Testimonials",
   "tag": "section",
   "class": "section-sts-testimonials",
-  "max_blocks": 8,
+  "max_blocks": 10,
   "blocks": [
     {
       "type": "quote",
@@ -130,6 +73,15 @@
           "id": "author",
           "label": "Author",
           "default": "Gary Grant"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star rating",
+          "default": 5
         }
       ]
     }
@@ -139,13 +91,40 @@
       "type": "text",
       "id": "google_label",
       "label": "Google review accessible label",
-      "default": "Add Google review",
-      "info": "Used for alt text and screen readers. The Google-Review.svg asset is shown visually."
+      "default": "Read Google reviews",
+      "info": "Used for alt text and screen readers."
     },
     {
-      "type": "url",
+      "type": "text",
       "id": "google_link",
-      "label": "Google review link"
+      "label": "Google reviews link",
+      "default": "https://www.google.com/search?q=St+Swithins+Wine+Shippers#lrd=0x4876035466962dd7:0x28a00a64fd725cbd,1"
+    },
+    {
+      "type": "header",
+      "content": "Live Google reviews"
+    },
+    {
+      "type": "paragraph",
+      "content": "Google only sends up to 5 reviews through Places. Add a Maps JavaScript API key with Places enabled, restricted to this domain. Until then the Google quotes below are shown."
+    },
+    {
+      "type": "text",
+      "id": "google_api_key",
+      "label": "Google Maps API key",
+      "info": "Theme settings → this section. Restrict the key to your Shopify domain."
+    },
+    {
+      "type": "text",
+      "id": "google_place_id",
+      "label": "Google Place ID",
+      "info": "Optional. Leave blank to look up St Swithins Wine Shippers by name and address."
+    },
+    {
+      "type": "text",
+      "id": "google_query",
+      "label": "Place search query",
+      "default": "St Swithins Wine Shippers, 11-12 St Swithin's Lane, London EC4N 8AL"
     }
   ],
   "presets": [
@@ -156,35 +135,8 @@
           "type": "quote",
           "settings": {
             "quote": "Our host Fred was superb. He knows his wines and provided a 5 star service throughout our stay. Would highly recommend for an enjoyable experience.",
-            "author": "Gary Grant"
-          }
-        },
-        {
-          "type": "quote",
-          "settings": {
-            "quote": "Ludo, Alpesh and Fred were fantastic — quick, professional service. They know their wines inside out and the atmosphere is superb.",
-            "author": "Jon Doe"
-          }
-        },
-        {
-          "type": "quote",
-          "settings": {
-            "quote": "Best wines based on our taste — no guessing. Booking my future visits already. Thank you!",
-            "author": "Christine"
-          }
-        },
-        {
-          "type": "quote",
-          "settings": {
-            "quote": "A beautiful cellar experience with thoughtful recommendations. Every bottle we took home was outstanding.",
-            "author": "Sarah Mitchell"
-          }
-        },
-        {
-          "type": "quote",
-          "settings": {
-            "quote": "From tasting to shipping, everything felt personal and carefully handled. We'll be back for the next vintage.",
-            "author": "David & Emma"
+            "author": "Gary Grant",
+            "rating": 5
           }
         }
       ]
