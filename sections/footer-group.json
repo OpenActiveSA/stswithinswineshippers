@@ -23,7 +23,7 @@
           "type": "menu",
           "settings": {
             "heading": "Visit us",
-            "placeholder_links": "Wine Bar|/pages/visit, Tasting Terrace|/pages/visit, Book a Table|/pages/visit, Private Events|/pages/private-events, Contact|/pages/contact"
+            "placeholder_links": "Wine Bar|/pages/visit, Outside Terrace|/pages/visit, Book a Table|/pages/visit, Private Events|/pages/private-events, Contact|/pages/contact"
           }
         }
       },
