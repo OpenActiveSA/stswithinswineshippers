@@ -110,15 +110,6 @@
               {{- 'icon-facebook.svg' | inline_asset_content -}}
             </a>
           </li>
-          <li>
-            <a
-              href="{{ settings.social_twitter_link | default: '#' }}"
-              aria-label="X"
-              {% if settings.social_twitter_link == blank %}aria-disabled="true"{% endif %}
-            >
-              {{- 'icon-twitter.svg' | inline_asset_content -}}
-            </a>
-          </li>
         </ul>
       {%- endif -%}
     </div>

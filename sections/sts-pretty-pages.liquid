@@ -1,7 +1,6 @@
 {%- liquid
   assign instagram_url = settings.social_instagram_link | default: 'https://www.instagram.com/stswithinswine'
   assign facebook_url = settings.social_facebook_link | default: 'https://www.facebook.com/stswithinswine'
-  assign twitter_url = settings.social_twitter_link | default: 'https://www.twitter.com/stswithinswine'
   assign widget_url = 'https://booking.resdiary.com/widget/Standard/StSwithinsWineShippers/53853'
 -%}
 {{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
