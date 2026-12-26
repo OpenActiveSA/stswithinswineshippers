@@ -5,10 +5,10 @@
       "type": "sts-resdiary",
       "settings": {
         "eyebrow": "Reservations",
-        "heading": "Reserve a table",
-        "text": "<p>Reserve a table in the indoor wine bar or on the outdoor terrace. Monday to Friday, 12pm–10pm. For larger groups, email info@stswithinswineshippers.com or call 020 7621 9972.</p>",
+        "heading": "Book a table",
+        "text": "<p>Reserve a table on the outside terrace. Monday to Friday, 12pm–10pm. For larger groups, email info@stswithinswineshippers.com or call 020 7621 9972.</p>",
         "widget_url": "https://booking.resdiary.com/widget/Standard/StSwithinsWineShippers/53853",
-        "background": "#D6CAB8",
+        "background": "#f5f1ea",
         "padding_top": 56,
         "padding_bottom": 56
       }
@@ -21,7 +21,7 @@
         "phone": "+44 20 7621 9972",
         "email": "info@stswithinswineshippers.com",
         "manager": "Frederic Ahuir",
-        "background": "#222624",
+        "background": "#1c1c1a",
         "padding_top": 56,
         "padding_bottom": 56
       }
@@ -33,7 +33,7 @@
         "image_position": "left",
         "heading": "Wine gifts",
         "text": "<p>A bottle of wine to take home for dinner? A special bottle for a special occasion? All our wines can be gift-wrapped. Or perhaps a presentation box of vintage Champagne with its own glasses, a beautiful decanter, an antique corkscrew, a wine compendium, or a Coravin machine.</p>",
-        "background": "#D6CAB8",
+        "background": "#f5f1ea",
         "padding_top": 56,
         "padding_bottom": 56
       }
@@ -45,7 +45,7 @@
         "image_position": "right",
         "heading": "Coravin",
         "text": "<p>Aspiration in a glass. With our Coravin extraction you can sample rare wines that previously were beyond reach. A surgical-quality needle pierces the cork, extracts your measure, and leaves the cork to re-form. Taste a great vintage — a Domaine de la Romanée-Conti or a Château Lafite — by the glass.</p>",
-        "background": "#D6CAB8",
+        "background": "#f5f1ea",
         "padding_top": 56,
         "padding_bottom": 56
       }

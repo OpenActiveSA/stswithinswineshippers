@@ -21,7 +21,7 @@
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation">
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
-              {%- if false -%}
+              {%- unless settings.hide_shopping -%}
               {%- for link in section.settings.menu.links -%}
                 {%- capture core_flag -%}{% render 'sts-is-core-nav', url: link.url, title: link.title, handle: link.handle %}{%- endcapture -%}
                 {%- if core_flag contains '1' -%}{%- continue -%}{%- endif -%}
@@ -140,7 +140,7 @@
                   {%- endif -%}
                 </li>
               {%- endfor -%}
-              {%- endif -%}
+              {%- endunless -%}
               {% render 'sts-nav-extras', variant: 'drawer' %}
             </ul>
           </nav>

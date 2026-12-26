@@ -8,8 +8,22 @@
         "heading_line_3": "Enthusiasts",
         "button_label_1": "Reserve a table",
         "button_link_1": "/pages/visit",
-        "button_label_2": "",
-        "button_link_2": ""
+        "button_label_2": "BOOK A VISIT",
+        "button_link_2": "/pages/visit"
+      }
+    },
+    "sts_shipping": {
+      "type": "sts-prose",
+      "settings": {
+        "eyebrow": "St Swithin's Lane",
+        "heading": "The City's finest wine shop",
+        "text": "<p>Welcome to St Swithins Wine Shippers, a destination for wine enthusiasts on historic St Swithin's Lane — Coravin, and an all-weather outside terrace a stone's throw from the Bank of England.</p>",
+        "button_label": "PLAN A VISIT",
+        "button_link": "/pages/visit",
+        "alignment": "center",
+        "background": "#f5f1ea",
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     },
     "sts_window": {
@@ -110,7 +124,19 @@
         "google_place_id": "",
         "google_query": "St Swithins Wine Shippers, 11-12 St Swithin's Lane, London EC4N 8AL"
       }
+    },
+    "sts_gallery": {
+      "type": "sts-photo-gallery",
+      "settings": {
+        "heading": "The cellar & terrace",
+        "text": "<p>Wine by the glass, bottles to take home, and a terrace for lingering.</p>",
+        "background": "#ffffff",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "compact": true,
+        "gap": 4
+      }
     }
   },
-  "order": ["sts_hero", "sts_window", "sts_testimonials"]
+  "order": ["sts_hero", "sts_shipping", "sts_window", "sts_gallery", "sts_testimonials"]
 }
