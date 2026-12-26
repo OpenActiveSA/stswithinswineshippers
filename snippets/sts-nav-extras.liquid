@@ -1,31 +1,40 @@
 {%- comment -%}
-  Always outputs Home, About, Visit, and Contact.
+  Main site menu: Home, Reserve a table, Events and private hire, Online cellar, Contact.
 {%- endcomment -%}
 
 {%- liquid
-  assign extras = 'Home|home,About|about,Visit|visit,Contact|contact' | split: ','
+  assign cellar_href = routes.all_products_collection_url
+  if settings.hide_shopping
+    assign cellar_href = '/#online-cellar'
+  endif
+  assign extras = 'Home|home|/,Reserve a table|reserve|/pages/visit,Events and private hire|events|/pages/private-events,Online cellar|cellar|' | append: cellar_href | append: ',Contact|contact|/pages/contact' | split: ','
 -%}
 
 {%- for extra in extras -%}
   {%- assign parts = extra | split: '|' -%}
-  {%- assign extra_title = parts.first | strip -%}
-  {%- assign extra_handle = parts.last | strip -%}
+  {%- assign extra_title = parts[0] | strip -%}
+  {%- assign extra_handle = parts[1] | strip -%}
+  {%- assign extra_href = parts[2] | strip -%}
   {%- assign is_current = false -%}
   {%- assign current_path = request.path | default: '' | downcase -%}
   {%- if extra_handle == 'home' -%}
-    {%- assign extra_href = '/' -%}
     {%- if template.name == 'index' or current_path == '/' or current_path == '' -%}
       {%- assign is_current = true -%}
     {%- endif -%}
-  {%- else -%}
-    {%- assign extra_href = '/pages/' | append: extra_handle -%}
-    {%- assign extra_href_slash = extra_href | append: '/' -%}
-    {%- if page.handle == extra_handle
-      or template.suffix == extra_handle
-      or current_path == extra_href
-      or current_path == extra_href_slash
-      or current_path contains extra_href
-    -%}
+  {%- elsif extra_handle == 'reserve' -%}
+    {%- if page.handle == 'visit' or template.suffix == 'visit' or current_path contains '/visit' -%}
+      {%- assign is_current = true -%}
+    {%- endif -%}
+  {%- elsif extra_handle == 'events' -%}
+    {%- if page.handle == 'private-events' or template.suffix == 'private-events' or current_path contains 'private-events' -%}
+      {%- assign is_current = true -%}
+    {%- endif -%}
+  {%- elsif extra_handle == 'cellar' -%}
+    {%- if template.name == 'collection' or template.name == 'product' or template.name == 'cart' -%}
+      {%- assign is_current = true -%}
+    {%- endif -%}
+  {%- elsif extra_handle == 'contact' -%}
+    {%- if page.handle == 'contact' or template.suffix == 'contact' or current_path contains '/contact' or current_path contains 'get-in-touch' -%}
       {%- assign is_current = true -%}
     {%- endif -%}
   {%- endif -%}

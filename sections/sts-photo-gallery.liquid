@@ -10,7 +10,7 @@
 {%- render 'sts-pretty-mark', pretty_route: section.settings.pretty_route -%}
 {%- style -%}
   #shopify-section-{{ section.id }} .sts-gallery {
-    background: {{ section.settings.background | default: '#f5f1ea' }};
+    background: {{ section.settings.background | default: '#D6CAB8' }};
     padding: {{ section.settings.padding_top | default: 56 }}px 0 {{ section.settings.padding_bottom | default: 56 }}px;
   }
 
@@ -137,8 +137,8 @@
       assign uploaded_count = uploaded_count | plus: 1
     endif
   endfor
-  assign default_files = 'sts-highlight-06.jpg,sts-highlight-02.jpg,sts-highlight-01.jpg,sts-highlight-45.jpg,sts-highlight-07.jpg,sts-highlight-10.jpg,sts-highlight-35.jpg,sts-highlight-40.jpg,sts-highlight-50.jpg,sts-highlight-30.jpg,sts-highlight-20.jpg,sts-highlight-25.jpg' | split: ','
-  assign landscape_names = 'sts-highlight-01.jpg,sts-highlight-15.jpg,sts-highlight-30.jpg,sts-highlight-45.jpg,sts-highlight-50.jpg'
+  assign default_files = 'sts-highlight-06.jpg,sts-highlight-02.jpg,sts-highlight-01.jpg,sts-highlight-15.jpg,sts-highlight-07.jpg,sts-highlight-10.jpg,sts-highlight-28.jpg,sts-highlight-13.jpg,sts-highlight-65.jpg,sts-highlight-20.jpg,sts-highlight-25.jpg' | split: ','
+  assign landscape_names = 'sts-highlight-01.jpg,sts-highlight-15.jpg,sts-highlight-25.jpg'
 -%}
 
 <section class="sts-gallery{% if section.settings.compact %} is-compact{% endif %}" {{ section.shopify_attributes }}>
@@ -297,7 +297,7 @@
       "type": "color",
       "id": "background",
       "label": "Background",
-      "default": "#f5f1ea"
+      "default": "#D6CAB8"
     },
     {
       "type": "range",

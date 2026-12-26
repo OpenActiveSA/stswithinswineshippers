@@ -1,41 +1,33 @@
 {
   "sections": {
-    "sts_hero": {
-      "type": "sts-hero",
+    "sts_window": {
+      "type": "sts-shop-window",
       "settings": {
-        "heading_line_1": "Destination for",
-        "heading_line_2": "Wine",
-        "heading_line_3": "Enthusiasts",
-        "button_label_1": "OUR STORY",
-        "button_link_1": "/pages/about",
-        "button_label_2": "BOOK A VISIT",
-        "button_link_2": "/pages/visit"
-      }
-    },
-    "sts_shipping": {
-      "type": "sts-prose",
-      "settings": {
-        "eyebrow": "St Swithin's Lane",
-        "heading": "The City's finest wine shop",
-        "text": "<p>Welcome to St Swithins Wine Shippers, a destination for wine enthusiasts on historic St Swithin's Lane — Enomatics, Coravin, and an all-weather outside terrace a stone's throw from the Bank of England.</p>",
-        "button_label": "OUR STORY",
-        "button_link": "/pages/about",
-        "alignment": "center",
-        "background": "#f5f1ea",
-        "padding_top": 56,
-        "padding_bottom": 56
-      }
-    },
-    "sts_gallery": {
-      "type": "sts-photo-gallery",
-      "settings": {
-        "heading": "The cellar & terrace",
-        "text": "<p>Wine by the glass, bottles to take home, and a terrace for lingering.</p>",
-        "background": "#ffffff",
-        "padding_top": 56,
-        "padding_bottom": 56,
-        "compact": true,
-        "gap": 4
+        "welcome_eyebrow": "Welcome",
+        "welcome_heading": "Welcome to St Swithins",
+        "welcome_text": "<p>This is who we are and what we can offer you. Our team looks after guests on St Swithin's Lane. You can drink in with us, buy a bottle in the shop, or order online. Charcuterie boards are available to go with the wine.</p>",
+        "welcome_address": "11-12 St Swithin's Lane, London EC4N 8AL",
+        "reserve_label": "Reserve a table",
+        "reserve_link": "/pages/visit",
+        "spaces_heading": "Indoor wine bar & outdoor terrace",
+        "spaces_text": "<p>Two places to drink: the indoor wine bar, and the outdoor terrace a short walk from Bank and Cannon Street.</p>",
+        "indoor_heading": "Indoor wine bar",
+        "indoor_text": "A seated wine bar inside the shop, with wines by the glass and bottles from the cellar.",
+        "terrace_heading": "Outdoor terrace",
+        "terrace_text": "An all-weather terrace for a glass, a bottle, and a board to share.",
+        "cellar_heading": "Online cellar",
+        "cellar_text": "<p>Buy bottles from the cellar online, for delivery or collection, alongside the shop on St Swithin's Lane.</p>",
+        "cellar_button": "Shop the cellar",
+        "cellar_button_soon": "Ask about the cellar",
+        "events_heading": "Upcoming events & private hire",
+        "events_text": "<p>See upcoming wine tastings and how to book, or get in touch about private hire.</p>",
+        "events_button": "Events and private hire",
+        "events_link": "/pages/private-events",
+        "contact_heading": "Contact us for more information",
+        "contact_text": "<p>Call, email, or visit. We can help with a table, a bottle, a tasting, or private hire.</p>",
+        "contact_phone": "+44 20 7621 9972",
+        "contact_email": "info@stswithinswineshippers.com",
+        "contact_hours": "Monday to Friday, 12pm–10pm"
       }
     },
     "sts_testimonials": {
@@ -108,10 +100,5 @@
       }
     }
   },
-  "order": [
-    "sts_hero",
-    "sts_shipping",
-    "sts_gallery",
-    "sts_testimonials"
-  ]
+  "order": ["sts_window", "sts_testimonials"]
 }

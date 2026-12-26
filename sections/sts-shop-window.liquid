@@ -1,0 +1,278 @@
+{%- liquid
+  assign cellar_url = routes.all_products_collection_url
+  assign cellar_label = section.settings.cellar_button | default: 'Shop the cellar'
+  if settings.hide_shopping
+    assign cellar_url = '/pages/contact'
+    assign cellar_label = section.settings.cellar_button_soon | default: 'Ask about the cellar'
+  endif
+-%}
+
+<section class="sts-window" {{ section.shopify_attributes }}>
+  <div class="sts-window__welcome" id="welcome">
+    <div class="sts-window__welcome-copy">
+      <p class="sts-window__eyebrow">{{ section.settings.welcome_eyebrow }}</p>
+      <h1 class="sts-window__heading">{{ section.settings.welcome_heading }}</h1>
+      <div class="sts-window__text rte">{{ section.settings.welcome_text }}</div>
+      {%- if section.settings.welcome_address != blank -%}
+        <p class="sts-window__address">{{ section.settings.welcome_address }}</p>
+      {%- endif -%}
+      <a class="sts-btn sts-btn--solid" href="{{ section.settings.reserve_link | default: '/pages/visit' }}">
+        {{ section.settings.reserve_label | default: 'Reserve a table' }}
+      </a>
+    </div>
+    <div class="sts-window__welcome-media">
+      {%- if section.settings.team_image != blank -%}
+        {{
+          section.settings.team_image
+          | image_url: width: 1400
+          | image_tag: loading: 'eager', widths: '600, 900, 1200, 1400', sizes: '(min-width: 900px) 46vw, 100vw', alt: section.settings.welcome_heading
+        }}
+      {%- else -%}
+        <img
+          src="{{ 'sts-highlight-65.jpg' | asset_url }}"
+          alt="The St Swithins team"
+          width="1024"
+          height="1536"
+          loading="eager"
+        >
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="sts-window__block" id="spaces">
+    <div class="sts-window__intro">
+      <p class="sts-window__eyebrow">Visit</p>
+      <h2 class="sts-window__heading">{{ section.settings.spaces_heading }}</h2>
+      <div class="sts-window__text rte">{{ section.settings.spaces_text }}</div>
+    </div>
+    <div class="sts-window__pair">
+      <article class="sts-window__card">
+        <img src="{{ 'sts-highlight-28.jpg' | asset_url }}" alt="Indoor wine bar" width="1200" height="1600" loading="lazy">
+        <div class="sts-window__card-body">
+          <h3>{{ section.settings.indoor_heading }}</h3>
+          <p>{{ section.settings.indoor_text }}</p>
+        </div>
+      </article>
+      <article class="sts-window__card">
+        <img src="{{ 'sts-highlight-06.jpg' | asset_url }}" alt="Outdoor terrace" width="1200" height="1600" loading="lazy">
+        <div class="sts-window__card-body">
+          <h3>{{ section.settings.terrace_heading }}</h3>
+          <p>{{ section.settings.terrace_text }}</p>
+        </div>
+      </article>
+    </div>
+    <a class="sts-btn sts-btn--solid" href="{{ section.settings.reserve_link | default: '/pages/visit' }}">
+      {{ section.settings.reserve_label | default: 'Reserve a table' }}
+    </a>
+  </div>
+
+  <div class="sts-window__split" id="online-cellar">
+    <div class="sts-window__split-media">
+      <img src="{{ 'sts-highlight-20.jpg' | asset_url }}" alt="Bottles in the cellar" width="1200" height="1600" loading="lazy">
+    </div>
+    <div class="sts-window__split-copy">
+      <p class="sts-window__eyebrow">Shop</p>
+      <h2 class="sts-window__heading">{{ section.settings.cellar_heading }}</h2>
+      <div class="sts-window__text rte">{{ section.settings.cellar_text }}</div>
+      <a class="sts-btn sts-btn--solid" href="{{ cellar_url }}">{{ cellar_label }}</a>
+    </div>
+  </div>
+
+  <div class="sts-window__split sts-window__split--reverse" id="events">
+    <div class="sts-window__split-media">
+      <img src="{{ 'sts-highlight-15.jpg' | asset_url }}" alt="Wine bar interior" width="1400" height="1000" loading="lazy">
+    </div>
+    <div class="sts-window__split-copy">
+      <p class="sts-window__eyebrow">Gather</p>
+      <h2 class="sts-window__heading">{{ section.settings.events_heading }}</h2>
+      <div class="sts-window__text rte">{{ section.settings.events_text }}</div>
+      <div class="sts-window__actions">
+        <a class="sts-btn sts-btn--solid" href="{{ section.settings.events_link | default: '/pages/private-events' }}">
+          {{ section.settings.events_button | default: 'Events and private hire' }}
+        </a>
+        <a class="sts-window__text-link" href="/pages/contact">Ask about a tasting</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sts-window__contact" id="contact">
+    <p class="sts-window__eyebrow">Contact</p>
+    <h2 class="sts-window__heading">{{ section.settings.contact_heading }}</h2>
+    <div class="sts-window__text rte">{{ section.settings.contact_text }}</div>
+    <ul class="sts-window__contact-list">
+      <li><a href="tel:+442076219972">{{ section.settings.contact_phone }}</a></li>
+      <li><a href="mailto:{{ section.settings.contact_email }}">{{ section.settings.contact_email }}</a></li>
+      <li>{{ section.settings.welcome_address }}</li>
+      <li>{{ section.settings.contact_hours }}</li>
+    </ul>
+    <a class="sts-btn sts-btn--solid" href="/pages/contact">Contact us</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "STS Shop window",
+  "tag": "section",
+  "class": "section-sts-shop-window",
+  "settings": [
+    {
+      "type": "text",
+      "id": "welcome_eyebrow",
+      "label": "Welcome eyebrow",
+      "default": "Welcome"
+    },
+    {
+      "type": "text",
+      "id": "welcome_heading",
+      "label": "Welcome heading",
+      "default": "Welcome to St Swithins"
+    },
+    {
+      "type": "richtext",
+      "id": "welcome_text",
+      "label": "Welcome text",
+      "default": "<p>This is who we are and what we can offer you. Drink in with us, buy a bottle in the shop, or order online. Charcuterie boards are available to go with the wine.</p>"
+    },
+    {
+      "type": "text",
+      "id": "welcome_address",
+      "label": "Address",
+      "default": "11-12 St Swithin's Lane, London EC4N 8AL"
+    },
+    {
+      "type": "image_picker",
+      "id": "team_image",
+      "label": "Team photo"
+    },
+    {
+      "type": "text",
+      "id": "reserve_label",
+      "label": "Reserve button",
+      "default": "Reserve a table"
+    },
+    {
+      "type": "url",
+      "id": "reserve_link",
+      "label": "Reserve link"
+    },
+    {
+      "type": "text",
+      "id": "spaces_heading",
+      "label": "Spaces heading",
+      "default": "Indoor wine bar & outdoor terrace"
+    },
+    {
+      "type": "richtext",
+      "id": "spaces_text",
+      "label": "Spaces text",
+      "default": "<p>Two places to drink: the indoor wine bar, and the outdoor terrace on St Swithin's Lane.</p>"
+    },
+    {
+      "type": "text",
+      "id": "indoor_heading",
+      "label": "Indoor heading",
+      "default": "Indoor wine bar"
+    },
+    {
+      "type": "textarea",
+      "id": "indoor_text",
+      "label": "Indoor text",
+      "default": "A seated wine bar inside the shop, with wines by the glass and bottles from the cellar."
+    },
+    {
+      "type": "text",
+      "id": "terrace_heading",
+      "label": "Terrace heading",
+      "default": "Outdoor terrace"
+    },
+    {
+      "type": "textarea",
+      "id": "terrace_text",
+      "label": "Terrace text",
+      "default": "An all-weather terrace for a glass, a bottle, and a board to share."
+    },
+    {
+      "type": "text",
+      "id": "cellar_heading",
+      "label": "Cellar heading",
+      "default": "Online cellar"
+    },
+    {
+      "type": "richtext",
+      "id": "cellar_text",
+      "label": "Cellar text",
+      "default": "<p>Browse the cellar and buy bottles online for delivery or collection.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cellar_button",
+      "label": "Cellar button",
+      "default": "Shop the cellar"
+    },
+    {
+      "type": "text",
+      "id": "cellar_button_soon",
+      "label": "Cellar button while shopping is hidden",
+      "default": "Ask about the cellar"
+    },
+    {
+      "type": "text",
+      "id": "events_heading",
+      "label": "Events heading",
+      "default": "Upcoming events & private hire"
+    },
+    {
+      "type": "richtext",
+      "id": "events_text",
+      "label": "Events text",
+      "default": "<p>Join an upcoming wine tasting, or ask us about hiring the space for a private gathering.</p>"
+    },
+    {
+      "type": "text",
+      "id": "events_button",
+      "label": "Events button",
+      "default": "Events and private hire"
+    },
+    {
+      "type": "url",
+      "id": "events_link",
+      "label": "Events link"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Contact heading",
+      "default": "Contact us for more information"
+    },
+    {
+      "type": "richtext",
+      "id": "contact_text",
+      "label": "Contact text",
+      "default": "<p>Call, email, or visit. We are happy to help with a table, a bottle, or a private event.</p>"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Phone",
+      "default": "+44 20 7621 9972"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Email",
+      "default": "info@stswithinswineshippers.com"
+    },
+    {
+      "type": "text",
+      "id": "contact_hours",
+      "label": "Hours",
+      "default": "Monday to Friday, 12pm–10pm"
+    }
+  ],
+  "presets": [
+    {
+      "name": "STS Shop window"
+    }
+  ]
+}
+{% endschema %}

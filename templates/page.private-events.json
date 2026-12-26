@@ -5,12 +5,12 @@
       "type": "sts-prose",
       "settings": {
         "eyebrow": "Visit",
-        "heading": "Private events",
-        "text": "<p>Host a tasting, after-work drinks, or a client lunch on our all-weather terrace in the City. Enomatics, Coravin, and platters to match the wine. Monday to Friday, 12pm–10pm.</p>",
+        "heading": "Events and private hire",
+        "text": "<p>Join an upcoming wine tasting, or host a tasting, after-work drinks, or a client lunch in the wine bar or on the terrace. Monday to Friday, 12pm–10pm.</p>",
         "button_label": "Get in touch",
         "button_link": "/pages/contact",
         "alignment": "center",
-        "background": "#f5f1ea",
+        "background": "#D6CAB8",
         "padding_top": 56,
         "padding_bottom": 56
       }

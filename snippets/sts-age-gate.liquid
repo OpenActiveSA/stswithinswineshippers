@@ -1,0 +1,45 @@
+{%- comment -%}
+  Age confirmation shown on the homepage once the online shop is live.
+{%- endcomment -%}
+
+{%- if settings.hide_shopping == false and template.name == 'index' -%}
+  <div class="sts-age-gate" id="StsAgeGate" hidden>
+    <div class="sts-age-gate__panel" role="dialog" aria-modal="true" aria-labelledby="StsAgeGateTitle">
+      <p class="sts-age-gate__eyebrow">St Swithins</p>
+      <h2 id="StsAgeGateTitle">Are you over 18?</h2>
+      <p>You must be 18 or over to buy alcohol from this website.</p>
+      <div class="sts-age-gate__actions">
+        <button type="button" class="sts-btn sts-btn--solid" data-sts-age-yes>Yes, I am 18 or over</button>
+        <button type="button" class="sts-btn sts-btn--outline-dark" data-sts-age-no>No</button>
+      </div>
+      <p class="sts-age-gate__deny" data-sts-age-deny hidden>Sorry, we cannot sell alcohol to anyone under 18.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var gate = document.getElementById('StsAgeGate');
+      if (!gate) return;
+      var key = 'sts-age-ok';
+      try {
+        if (window.localStorage.getItem(key) === '1') return;
+      } catch (e) {}
+      gate.hidden = false;
+      document.documentElement.classList.add('sts-age-locked');
+      var yes = gate.querySelector('[data-sts-age-yes]');
+      var no = gate.querySelector('[data-sts-age-no]');
+      var deny = gate.querySelector('[data-sts-age-deny]');
+      if (yes) {
+        yes.addEventListener('click', function () {
+          try { window.localStorage.setItem(key, '1'); } catch (e) {}
+          gate.hidden = true;
+          document.documentElement.classList.remove('sts-age-locked');
+        });
+      }
+      if (no) {
+        no.addEventListener('click', function () {
+          if (deny) deny.hidden = false;
+        });
+      }
+    })();
+  </script>
+{%- endif -%}

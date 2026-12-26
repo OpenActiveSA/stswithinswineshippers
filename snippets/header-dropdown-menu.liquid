@@ -7,7 +7,7 @@
 
 <nav class="header__inline-menu">
   <ul class="list-menu list-menu--inline" role="list">
-    {%- unless settings.hide_shopping -%}
+    {%- if false -%}
     {%- for link in section.settings.menu.links -%}
       {%- capture core_flag -%}{% render 'sts-is-core-nav', url: link.url, title: link.title, handle: link.handle %}{%- endcapture -%}
       {%- if core_flag contains '1' -%}{%- continue -%}{%- endif -%}
@@ -106,7 +106,7 @@
         {%- endif -%}
       </li>
     {%- endfor -%}
-    {%- endunless -%}
+    {%- endif -%}
     {% render 'sts-nav-extras', variant: 'desktop' %}
   </ul>
 </nav>

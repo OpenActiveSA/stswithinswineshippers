@@ -6,7 +6,7 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: #1c1c1a;
+    background: #222624;
     color: #ffffff;
   }
 
@@ -81,7 +81,7 @@
   }
 
   #shopify-section-{{ section.id }} .sts-hero__line--gold {
-    color: #d4c391 !important;
+    color: #D6CAB8 !important;
   }
 
   #shopify-section-{{ section.id }} .sts-btn--hero-primary {
@@ -105,8 +105,8 @@
 
   #shopify-section-{{ section.id }} .sts-btn--hero-secondary {
     background: rgba(28, 28, 26, 0.45);
-    color: #d4c391 !important;
-    border: 2px solid #d4c391;
+    color: #D6CAB8 !important;
+    border: 2px solid #D6CAB8;
     border-radius: 999px;
     min-width: 18rem;
     min-height: 5.2rem;
@@ -153,12 +153,12 @@
 
   #shopify-section-{{ section.id }} .sts-hero__dot.is-active {
     width: 3.84rem;
-    background: #d4c391;
+    background: #D6CAB8;
   }
 {%- endstyle -%}
 
 {%- liquid
-  assign slide_files = 'sts-highlight-06.jpg,sts-highlight-15.jpg,sts-highlight-45.jpg,sts-highlight-28.jpg' | split: ','
+  assign slide_files = 'sts-highlight-06.jpg,sts-highlight-15.jpg,sts-highlight-28.jpg,sts-highlight-13.jpg' | split: ','
   assign slide_count = 0
   if section.blocks.size > 0
     for block in section.blocks
@@ -355,7 +355,7 @@
       "type": "text",
       "id": "button_label_1",
       "label": "Primary button label",
-      "default": "OUR STORY"
+      "default": "Reserve a table"
     },
     {
       "type": "url",

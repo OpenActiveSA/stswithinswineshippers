@@ -67,6 +67,9 @@
           if (canonical) canonical.href = location.origin + path;
         }
         var nav = handle || (path === '/' ? 'home' : null);
+        if (path.indexOf('/collections') === 0 || path.indexOf('/products') === 0 || path.indexOf('/cart') === 0) nav = 'cellar';
+        if (handle === 'visit') nav = 'reserve';
+        if (handle === 'private-events') nav = 'events';
         if (nav) document.documentElement.classList.add('sts-nav-' + nav);
       })();
     </script>
@@ -403,6 +406,7 @@
     {%- endif -%}
 
     {% sections 'header-group' %}
+    {% render 'sts-age-gate' %}
 
     <main
       id="MainContent"
