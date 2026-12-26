@@ -1,8 +1,47 @@
 {% comment %} St Swithins custom footer matching design {% endcomment %}
+{%- liquid
+  assign sts_contact_page = false
+  if template.suffix == 'contact'
+    assign sts_contact_page = true
+  endif
+  assign sts_request_path = request.path | downcase
+  if sts_request_path contains '/pages/contact' or sts_request_path contains '/get-in-touch'
+    assign sts_contact_page = true
+  endif
+-%}
 
 <footer class="sts-footer" {{ section.shopify_attributes }}>
   <div class="sts-footer__panel">
     <div class="sts-footer__menus">
+      {%- if sts_contact_page -%}
+        <div class="sts-footer__col">
+          <h2 class="sts-footer__heading">About us</h2>
+          <ul class="sts-footer__list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/pages/about">Our Story</a></li>
+            <li><a href="/pages/visit">Visit</a></li>
+            <li><a href="/pages/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="sts-footer__col">
+          <h2 class="sts-footer__heading">Visit us</h2>
+          <ul class="sts-footer__list">
+            <li><a href="/pages/visit">Wine Bar</a></li>
+            <li><a href="/pages/visit">Outside Terrace</a></li>
+            <li><a href="/pages/visit">Book a Table</a></li>
+            <li><a href="/pages/private-events">Private Events</a></li>
+            <li><a href="/pages/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="sts-footer__col">
+          <h2 class="sts-footer__heading">Legal</h2>
+          <ul class="sts-footer__list">
+            <li><a href="/pages/terms">Terms &amp; Conditions</a></li>
+            <li><a href="/pages/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/pages/cookie-policy">Cookie Policy</a></li>
+          </ul>
+        </div>
+      {%- else -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'menu' -%}
           {%- assign heading_key = block.settings.heading | downcase | strip -%}
@@ -52,6 +91,7 @@
           </div>
         {%- endif -%}
       {%- endfor -%}
+      {%- endif -%}
     </div>
 
     <div class="sts-footer__brand">

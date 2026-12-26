@@ -1983,7 +1983,7 @@ body.template-product .quantity__input {
   font-size: clamp(2.8rem, 4vw, 4.2rem);
   font-weight: 400;
   line-height: 1.15;
-  color: var(--sts-ink);
+  color: #1c1c1a;
 }
 
 .sts-contact__item {
@@ -2009,7 +2009,7 @@ body.template-product .quantity__input {
 .sts-contact__item p,
 .sts-contact__item a {
   margin: 0;
-  color: var(--sts-ink);
+  color: #1c1c1a;
   font-size: 1.55rem;
   line-height: 1.6;
   text-decoration: none;
@@ -2573,4 +2573,155 @@ html.sts-age-locked body {
     margin-right: auto;
     border-radius: 1.2rem;
   }
+}
+
+/* Contact page restored to the previous cream, gold, and black */
+html.sts-pretty--contact,
+html.sts-nav-contact,
+body.template-page-contact {
+  --sts-cream: #f5f1ea;
+  --sts-cream-deep: #ebe6dc;
+  --sts-card: #e8e4dc;
+  --sts-ink: #1c1c1a;
+  --sts-muted: #1c1c1a;
+  --sts-gold: #d4c391;
+  --sts-gold-deep: #c4a574;
+  --sts-wine: #1c1c1a;
+  --sts-black: #1c1c1a;
+  --color-background: 245, 241, 234;
+  --gradient-background: #f5f1ea;
+  --color-foreground: 26, 26, 26;
+  --color-background-contrast: 191, 187, 180;
+  --color-shadow: 26, 26, 26;
+  --color-button: 26, 26, 26;
+  --color-button-text: 255, 255, 255;
+  --color-secondary-button: 245, 241, 234;
+  --color-secondary-button-text: 26, 26, 26;
+  --color-link: 26, 26, 26;
+}
+
+html.sts-pretty--contact body,
+html.sts-nav-contact body,
+body.template-page-contact {
+  background-color: #f5f1ea;
+  color: #1c1c1a;
+}
+
+html.sts-pretty--contact .header-wrapper,
+html.sts-nav-contact .header-wrapper,
+body.template-page-contact .header-wrapper,
+html.sts-pretty--contact .section-header.menu-open .header-wrapper,
+html.sts-nav-contact .section-header.menu-open .header-wrapper,
+body.template-page-contact .section-header.menu-open .header-wrapper,
+html.sts-pretty--contact .section-header.menu-open .header-wrapper--border-bottom,
+html.sts-nav-contact .section-header.menu-open .header-wrapper--border-bottom,
+body.template-page-contact .section-header.menu-open .header-wrapper--border-bottom,
+html.sts-pretty--contact .menu-drawer,
+html.sts-nav-contact .menu-drawer,
+body.template-page-contact .menu-drawer,
+html.sts-pretty--contact .header-wrapper .menu-drawer.gradient,
+html.sts-nav-contact .header-wrapper .menu-drawer.gradient,
+body.template-page-contact .header-wrapper .menu-drawer.gradient {
+  background: #1c1c1a;
+}
+
+html.sts-pretty--contact .header__inline-menu .header__menu-item:hover span::after,
+html.sts-nav-contact .header__inline-menu .header__menu-item:hover span::after,
+body.template-page-contact .header__inline-menu .header__menu-item:hover span::after,
+html.sts-pretty--contact .header__inline-menu .header__menu-item:focus-visible span::after,
+html.sts-nav-contact .header__inline-menu .header__menu-item:focus-visible span::after,
+body.template-page-contact .header__inline-menu .header__menu-item:focus-visible span::after,
+html.sts-pretty--contact .header__inline-menu .header__active-menu-item::after,
+html.sts-nav-contact .header__inline-menu .header__active-menu-item::after,
+body.template-page-contact .header__inline-menu .header__active-menu-item::after,
+html.sts-pretty--contact .header__inline-menu .header__menu-item.is-active span::after,
+html.sts-nav-contact .header__inline-menu .header__menu-item.is-active span::after,
+body.template-page-contact .header__inline-menu .header__menu-item.is-active span::after,
+html.sts-pretty--contact .header__inline-menu .header__menu-item[aria-current='page'] span::after,
+html.sts-nav-contact .header__inline-menu .header__menu-item[aria-current='page'] span::after,
+body.template-page-contact .header__inline-menu .header__menu-item[aria-current='page'] span::after,
+html.sts-pretty--contact #HeaderMenu-contact span::after,
+html.sts-nav-contact #HeaderMenu-contact span::after,
+body.template-page-contact #HeaderMenu-contact span::after {
+  background: #d4c391;
+}
+
+html.sts-pretty--contact .header-wrapper .header__inline-menu .header__menu-item.is-active,
+html.sts-nav-contact .header-wrapper .header__inline-menu .header__menu-item.is-active,
+body.template-page-contact .header-wrapper .header__inline-menu .header__menu-item.is-active,
+html.sts-pretty--contact .header-wrapper .header__inline-menu .header__menu-item.is-active span,
+html.sts-nav-contact .header-wrapper .header__inline-menu .header__menu-item.is-active span,
+body.template-page-contact .header-wrapper .header__inline-menu .header__menu-item.is-active span,
+html.sts-pretty--contact .header-wrapper .header__inline-menu .header__menu-item[aria-current='page'],
+html.sts-nav-contact .header-wrapper .header__inline-menu .header__menu-item[aria-current='page'],
+body.template-page-contact .header-wrapper .header__inline-menu .header__menu-item[aria-current='page'],
+html.sts-pretty--contact .header-wrapper .header__inline-menu .header__menu-item[aria-current='page'] span,
+html.sts-nav-contact .header-wrapper .header__inline-menu .header__menu-item[aria-current='page'] span,
+body.template-page-contact .header-wrapper .header__inline-menu .header__menu-item[aria-current='page'] span,
+html.sts-pretty--contact .header__inline-menu .header__active-menu-item,
+html.sts-nav-contact .header__inline-menu .header__active-menu-item,
+body.template-page-contact .header__inline-menu .header__active-menu-item,
+html.sts-pretty--contact #HeaderMenu-contact,
+html.sts-nav-contact #HeaderMenu-contact,
+body.template-page-contact #HeaderMenu-contact,
+html.sts-pretty--contact #HeaderMenu-contact span,
+html.sts-nav-contact #HeaderMenu-contact span,
+body.template-page-contact #HeaderMenu-contact span,
+html.sts-pretty--contact .menu-drawer__menu-item.is-active,
+html.sts-nav-contact .menu-drawer__menu-item.is-active,
+body.template-page-contact .menu-drawer__menu-item.is-active,
+html.sts-pretty--contact .menu-drawer__menu-item--active,
+html.sts-nav-contact .menu-drawer__menu-item--active,
+body.template-page-contact .menu-drawer__menu-item--active,
+html.sts-pretty--contact #HeaderDrawer-contact,
+html.sts-nav-contact #HeaderDrawer-contact,
+body.template-page-contact #HeaderDrawer-contact,
+html.sts-pretty--contact .menu-drawer__menu-item:hover,
+html.sts-nav-contact .menu-drawer__menu-item:hover,
+body.template-page-contact .menu-drawer__menu-item:hover,
+html.sts-pretty--contact .menu-drawer__menu-item:focus,
+html.sts-nav-contact .menu-drawer__menu-item:focus,
+body.template-page-contact .menu-drawer__menu-item:focus,
+html.sts-pretty--contact .sts-header-social__link:hover,
+html.sts-nav-contact .sts-header-social__link:hover,
+body.template-page-contact .sts-header-social__link:hover,
+html.sts-pretty--contact .header-wrapper .sts-header-social__link:hover,
+html.sts-nav-contact .header-wrapper .sts-header-social__link:hover,
+body.template-page-contact .header-wrapper .sts-header-social__link:hover {
+  color: #d4c391;
+}
+
+html.sts-pretty--contact .sts-contact,
+html.sts-nav-contact .sts-contact,
+body.template-page-contact .sts-contact,
+html.sts-pretty--contact .sts-footer,
+html.sts-nav-contact .sts-footer,
+body.template-page-contact .sts-footer {
+  background: #f5f1ea;
+  color: #1c1c1a;
+}
+
+html.sts-pretty--contact .sts-contact .field__input,
+html.sts-nav-contact .sts-contact .field__input,
+body.template-page-contact .sts-contact .field__input,
+html.sts-pretty--contact .sts-contact .text-area,
+html.sts-nav-contact .sts-contact .text-area,
+body.template-page-contact .sts-contact .text-area {
+  background-color: #f5f1ea;
+  color: #1a1a1a;
+}
+
+html.sts-pretty--contact .sts-contact .button,
+html.sts-nav-contact .sts-contact .button,
+body.template-page-contact .sts-contact .button {
+  --color-button: 26, 26, 26;
+  --color-button-text: 255, 255, 255;
+  color: #ffffff;
+  background-color: #1a1a1a;
+}
+
+html.sts-pretty--contact .sts-footer__newsletter-btn,
+html.sts-nav-contact .sts-footer__newsletter-btn,
+body.template-page-contact .sts-footer__newsletter-btn {
+  background: #1c1c1a;
 }
