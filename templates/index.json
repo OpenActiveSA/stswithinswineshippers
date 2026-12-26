@@ -1,5 +1,17 @@
 {
   "sections": {
+    "sts_hero": {
+      "type": "sts-hero",
+      "settings": {
+        "heading_line_1": "Destination for",
+        "heading_line_2": "Wine",
+        "heading_line_3": "Enthusiasts",
+        "button_label_1": "Reserve a table",
+        "button_link_1": "/pages/visit",
+        "button_label_2": "",
+        "button_link_2": ""
+      }
+    },
     "sts_window": {
       "type": "sts-shop-window",
       "settings": {
@@ -100,5 +112,5 @@
       }
     }
   },
-  "order": ["sts_window", "sts_testimonials"]
+  "order": ["sts_hero", "sts_window", "sts_testimonials"]
 }

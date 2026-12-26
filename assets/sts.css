@@ -546,12 +546,17 @@ html.sts-nav-contact #HeaderDrawer-contact {
 }
 
 body.template-index .shopify-section-group-header-group {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   z-index: 30;
 }
 
 body.template-index .header-wrapper {
-  background: var(--sts-black);
+  position: relative;
+  z-index: 1;
+  background: transparent;
   border: 0;
   box-shadow: none;
 }
